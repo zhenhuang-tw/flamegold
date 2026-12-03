@@ -6,10 +6,9 @@
 // 排版規則、註腳、標題編號與字型（含替補字型）皆沿用 yuhina 套件（@preview/yuhina）。
 
 #import "@preview/yuhina:0.3.0": (
-  document-style, figure-style, font-hei, font-kai, font-song, heading-style, list-style, normalize-authors, page-style,
-  par-style, plain-links, quote-style, ref-style, text-style, title-block,
+  document-style, figure-style, font-hei, font-kai, font-song, footnote-style, heading-style, list-style,
+  normalize-authors, page-style, par-style, plain-links, quote-style, ref-style, text-style, title-block,
 )
-#import "footnote.typ": footnote-style
 #import "preset.typ": resolve-preset
 // path 型別自 Typst 0.15 起才有
 #assert(
