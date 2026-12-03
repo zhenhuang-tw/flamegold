@@ -5,5 +5,7 @@ entrypoint = "lib.typ"
 compiler = "0.15.0"
 authors = ["Zhen Huang <https://github.com/zhenhuang-tw>"]
 description = "Law papers modeled on Taiwan law journals (unofficial)"
+categories = ["paper"]
+disciplines = ["law"]
 repository = "https://github.com/zhenhuang-tw/flamegold"
 license = "MIT"
