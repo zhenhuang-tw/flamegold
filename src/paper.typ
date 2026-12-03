@@ -103,7 +103,7 @@
 // § 裁判之判斷
 // ============================================================
 // CSL-JSON 的 type 為 legal_case，或 BibTeX 以 mark = {LEGAL_CASE} 標示者（citegeist
-// 不認得 @case 等類型，見 README-zh）。
+// 不認得 @case 等類型，見 README.md）。
 #let is-case(e) = {
   let fields = e.fields
   let mark = fields.at("mark", default: none)
