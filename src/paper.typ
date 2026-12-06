@@ -157,6 +157,8 @@
   // 參考文獻分組的順序，為 "en"、"ja"、"de"、"fr"、"other"（其他外文）、"zh" 組成的陣列；
   // 未列出的分組不輸出。auto 取 preset 的值。
   bib-order: auto,
+  // 「參考文獻」標題前是否換頁（true 時另起新頁，已在頁首則不多空一頁）。
+  bib-pagebreak: true,
 
   // ── 摘要與關鍵字 ──
   abstract-zh: [],
@@ -171,6 +173,7 @@
     message: "flamegold: pass bib as a path, e.g. bib: path(\"ref.bib\")",
   )
   assert(csl != none, message: "flamegold: pass csl: read(\"style.csl\")")
+  assert(type(bib-pagebreak) == bool, message: "flamegold: bib-pagebreak must be a boolean")
 
   // preset 只提供預設值；明確傳入的參數優先
   let layout = resolve-preset(preset)
@@ -389,6 +392,8 @@
     let zh-grouped-types = zh-type-groups.map(g => g.at(1)).flatten()
     let type-of(e) = lower(e.entry-type)
 
+    // weak: true：標題前已是頁首時不會多出空白頁
+    if bib-pagebreak { pagebreak(weak: true) }
     heading(level: 1, numbering: none, outlined: false)[參考文獻]
     // 無編號的第一層標題不會推進計數器；歸零後，下方分類才會從「一、」「(一)」重新起算
     counter(heading).update(0)

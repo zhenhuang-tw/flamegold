@@ -154,6 +154,7 @@ preset 只提供預設值。參數表中預設為 `auto` 的參數（目前為 `
 | `even-header`                    | 字串／內容／`none` | `none`  | 雙數頁頁首於頁碼後輸出的字串，例如課程名稱。不填則只輸出頁碼。                 |
 | `list-cases`                     | 布林值             | `false` | 是否將裁判列入參考文獻。                                                       |
 | `bib-order`                      | `auto`／陣列       | `auto`  | 參考文獻分組的順序，見〈引註與參考文獻〉。`auto` 取 preset 的順序。            |
+| `bib-pagebreak`                  | 布林值             | `true`  | 「參考文獻」標題前是否換頁。                                                   |
 | `abstract-zh`、`abstract-en`     | 內容               | `[]`    | 中、英文摘要。留空則不輸出。                                                   |
 | `keywords-zh`、`keywords-en`     | 字串／`none`       | `none`  | 中、英文關鍵字。                                                               |
 
