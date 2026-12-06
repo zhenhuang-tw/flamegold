@@ -159,6 +159,9 @@
   bib-order: auto,
   // 「參考文獻」標題前是否換頁（true 時另起新頁，已在頁首則不多空一頁）。
   bib-pagebreak: true,
+  // 「參考文獻」標題是否列入目次、是否列入 PDF 書籤；兩者各自獨立，互不影響。
+  bib-outlined: true,
+  bib-bookmarked: true,
 
   // ── 摘要與關鍵字 ──
   abstract-zh: [],
@@ -174,6 +177,8 @@
   )
   assert(csl != none, message: "flamegold: pass csl: read(\"style.csl\")")
   assert(type(bib-pagebreak) == bool, message: "flamegold: bib-pagebreak must be a boolean")
+  assert(type(bib-outlined) == bool, message: "flamegold: bib-outlined must be a boolean")
+  assert(type(bib-bookmarked) == bool, message: "flamegold: bib-bookmarked must be a boolean")
 
   // preset 只提供預設值；明確傳入的參數優先
   let layout = resolve-preset(preset)
@@ -338,8 +343,9 @@
   // ── 目次（獨立一頁） ──
   // 標題依法學期刊慣例為「目次」，各 preset 相同
   // depth: 3 只收錄到「(一)」層
-  // target 只查詢 outlined 的標題：參考文獻的分組標題在 context 中產生，若一併查詢，
-  // 查詢結果在五次排版內無法穩定，編譯時會出現 did not converge 警告。
+  // target 只查詢 outlined 的標題：參考文獻的分組標題（第二、三層）在 context 中產生，
+  // 若一併查詢，查詢結果在五次排版內無法穩定，編譯時會出現 did not converge 警告。
+  // 「參考文獻」標題本身（第一層）可由 bib-outlined 列入，亦在 context 中產生。
   outline(title: [目次], indent: auto, depth: 3, target: heading.where(outlined: true))
 
   pagebreak()
@@ -394,7 +400,8 @@
 
     // weak: true：標題前已是頁首時不會多出空白頁
     if bib-pagebreak { pagebreak(weak: true) }
-    heading(level: 1, numbering: none, outlined: false)[參考文獻]
+    // bookmarked 明確指定為布林值，不採預設的 auto（auto 會跟隨 outlined）
+    heading(level: 1, numbering: none, outlined: bib-outlined, bookmarked: bib-bookmarked)[參考文獻]
     // 無編號的第一層標題不會推進計數器；歸零後，下方分類才會從「一、」「(一)」重新起算
     counter(heading).update(0)
 
