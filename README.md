@@ -21,9 +21,9 @@ Requirements, installation, usage, parameters, and examples are documented only 
 1. [Typst](https://github.com/typst/typst#installation) 0.15 以上（`bib` 參數使用 0.15 新增的 `path` 型別）。
 2. 建議安裝下列字型：Times New Roman、Arial、新細明體（`PMingLiU`）、標楷體（`DFKai-SB`）、微軟正黑體（`Microsoft JhengHei UI`）。Windows 皆已內建。
 
-新細明體、標楷體與微軟正黑體是 Windows 隨附的商用字型，Linux 通常沒有；本模板不支援 macOS。缺少時，字型會依 yuhina 的降級清單改用可免費取得的字型：拉丁字母與數字用 Libertinus Serif（內文、楷體）與 Libertinus Sans（黑體），中文用 Noto Serif／Sans CJK TC、教育部標準楷書（`TW-MOE-Std-Kai`）等。完整清單與安裝建議見 yuhina 的[字型降級](https://github.com/zhenhuang-tw/yuhina#字型降級)。Libertinus Serif 由 Typst 內建，Libertinus Sans 則須自行安裝。
+新細明體、標楷體與微軟正黑體是 Windows 隨附的商用字型，Linux 通常沒有。macOS 使用宋體-繁（Songti TC）、黑體-繁（Heiti TC）與標楷體（BiauKaiTC），其中標楷體不是預先安裝的字型，須先在字體簿（Font Book）下載。缺少時，字型會依 yuhina 的降級清單改用可免費取得的字型：拉丁字母與數字用 Libertinus Serif（內文、楷體）與 Libertinus Sans（黑體），中文用 Noto Serif／Sans CJK TC、教育部標準楷書（`TW-MOE-Std-Kai`）等。完整清單與安裝建議見 yuhina 的[字型降級](https://github.com/zhenhuang-tw/yuhina#字型降級)。Libertinus Serif 由 Typst 內建，Libertinus Sans 則須自行安裝。
 
-使用替補字型時，Typst 仍會對找不到的首選字型顯示 `unknown font family` 警告，不影響輸出。編譯時依作業系統加上 `--input`，即只保留該環境的字型而不產生這些警告：Windows 用 `USE_WIN=1`，Linux 用 `USE_LINUX=1`（Linux 須已安裝 Libertinus Sans、Noto Serif／Sans CJK TC 與 TW-MOE-Std-Kai）。指令範例與細節見 yuhina 的[編譯指令](https://github.com/zhenhuang-tw/yuhina#編譯指令)。
+使用替補字型時，Typst 仍會對找不到的首選字型顯示 `unknown font family` 警告，不影響輸出。編譯時依作業系統加上 `--input`，即只保留該環境的字型而不產生這些警告：Windows 用 `USE_WIN=1`，macOS 用 `USE_MAC=1`，Linux 用 `USE_LINUX=1`（Linux 須已安裝 Libertinus Sans、Noto Serif／Sans CJK TC 與 TW-MOE-Std-Kai）。指令範例與細節見 yuhina 的[編譯指令](https://github.com/zhenhuang-tw/yuhina#編譯指令)。以 tinymist 等編輯器即時預覽時，須在其設定另外傳入同一個 `--input`，設定方式見 yuhina 的[編輯器設定](https://github.com/zhenhuang-tw/yuhina#編輯器設定)；旗標屬於各人的環境，請放在使用者設定，不要提交到專案設定檔。
 
 首次編譯時，Typst 會自動下載 `@preview/yuhina`、`@preview/cuti` 與 `@preview/citegeist`。
 
@@ -91,6 +91,11 @@ cmd /c rmdir "$env:APPDATA\typst\packages\local\yuhina\0.1.0"
 ```powershell
 # Windows
 typst compile paper.typ --input USE_WIN=1
+```
+
+```sh
+# macOS
+typst compile paper.typ --input USE_MAC=1
 ```
 
 ```sh
