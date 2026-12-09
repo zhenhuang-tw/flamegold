@@ -5,10 +5,7 @@
 //
 // 排版規則、註腳、標題編號與字型（含替補字型）皆沿用 yuhina 套件（@preview/yuhina）。
 
-#import "@preview/yuhina:0.4.0": (
-  document-style, figure-style, font-hei, font-kai, font-song, footnote-style, heading-style, list-style,
-  normalize-authors, page-style, par-style, plain-links, quote-style, ref-style, text-style, title-block,
-)
+#import "@preview/yuhina:0.4.0": common-style, font-hei, normalize-authors, plain-links, title-block
 #import "preset.typ": resolve-preset
 // path 型別自 Typst 0.15 起才有
 #assert(
@@ -221,27 +218,20 @@
   // auto-links 會把整筆註腳加上連結到參考文獻區
   show: init.with(data, csl, locales: (:), auto-links: false)
 
-  // 等同 yuhina 的 common-style，但各規則改傳入 preset 的設定
-  show: document-style.with(title: title, authors: authors)
-  show: page-style
-  show: text-style.with(font: font-song)
-  show: par-style
-  show: quote-style.with(font: font-kai)
-  show: list-style
-  show: figure-style.with(font: font-kai)
-  show: footnote-style.with(
-    font: font-song,
-    label-font: layout.footnote.label-font,
-    size: layout.footnote.size,
-    line-height: layout.footnote.line-height,
+  // yuhina 的 common-style，各規則傳入 preset 的設定；段落為論文的首行縮排與較寬的行距。
+  // 標題字級（sizes）以 show-set 規則套用，不受後文摘要標題規則的先後影響。
+  show: common-style.with(
+    title: title,
+    authors: authors,
+    fonts: (hei: layout.heading.font),
+    par: (first-line-indent: 2em, leading: 1.2em),
+    footnote: (
+      label-font: layout.footnote.label-font,
+      size: layout.footnote.size,
+      line-height: layout.footnote.line-height,
+    ),
+    heading: (weight: layout.heading.weight, sizes: layout.heading.sizes),
   )
-  show: heading-style.with(font: layout.heading.font)
-  // preset 的標題粗細；各層字級見摘要標題的規則之後
-  show heading: set text(weight: layout.heading.weight)
-  show: ref-style
-
-  // 論文段落：首行縮排、行距較寬
-  set par(first-line-indent: 2em, leading: 1.2em)
 
   // 頁首：第一頁不輸出；雙數頁靠左「頁碼　even-header」，單數頁靠右「標題　頁碼」；
   // 標題只取換行前的第一行。
@@ -273,14 +263,6 @@
     center,
     if layout.abstract-title == none { it.body } else { layout.abstract-title },
   )
-
-  // preset 的各層標題字級。須寫在摘要標題的規則之後：較晚定義的 show 規則先套用，
-  // 字級才會在摘要標題改寫之前生效。
-  show heading: it => {
-    let size = layout.heading.sizes.at(it.level - 1, default: none)
-    set text(size: size) if size != none
-    it
-  }
 
   let authors-arr = normalize-authors(authors)
   let authors-en-arr = normalize-authors(authors-en)
