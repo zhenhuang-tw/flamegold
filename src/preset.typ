@@ -15,7 +15,8 @@
   keywords: (label-font: font-hei, label-weight: "bold", body-font: none),
   // 文章標題（含副標題）：字型、粗細
   title: (font: font-hei, weight: "bold"),
-  // 標題：字型、粗細，以及第一層起各層的字級（未列出的層級沿用內文字級）
+  // 標題：字型、粗細，以及第一層起各層的字級（未列出的層級沿用 Typst 預設：第一層 1.4em、
+  // 第二層 1.2em、其餘 1em）
   heading: (font: font-hei, weight: "bold", sizes: ()),
   // 註腳：label-font 為註腳編號（內文的上標與頁底的編號）的字型；size、line-height 為
   // 字級與行高（相鄰基線的距離），none 沿用 yuhina 的設定
