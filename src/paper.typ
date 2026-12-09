@@ -266,6 +266,13 @@
 
   let authors-arr = normalize-authors(authors)
   let authors-en-arr = normalize-authors(authors-en)
+  // 未提供 authors-en 時，英文封面沿用中文作者的姓名，但不輸出其 thanks：
+  // 中文註解已印在中文封面頁，英文頁再印一次只會重複中文內容。
+  let authors-en-cover = if authors-en-arr.len() > 0 {
+    authors-en-arr
+  } else {
+    authors-arr.map(a => if type(a) == dictionary { a.at("name", default: "") } else { a })
+  }
 
   // ── 中文封面頁 ──
   title-block(
@@ -299,7 +306,7 @@
       title-en,
       title-thanks: title-en-thanks,
       subtitle: subtitle-en,
-      authors: if authors-en-arr.len() > 0 { authors-en-arr } else { authors-arr },
+      authors: authors-en-cover,
       font: layout.title.font,
       weight: layout.title.weight,
     )

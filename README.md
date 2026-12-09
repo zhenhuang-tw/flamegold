@@ -155,7 +155,7 @@ preset 只提供預設值。參數表中預設為 `auto` 的參數（目前為 `
 | `title-en`                       | 字串／`none`       | `none`  | 英文標題。不填則不產生英文封面頁。                                             |
 | `title-en-thanks`、`subtitle-en` | 內容／`none`       | `none`  | 英文標題註解、英文副標題。                                                     |
 | `authors`                        | 字串／字典／陣列   | `()`    | 中文作者，寫法見下。                                                           |
-| `authors-en`                     | 字串／字典／陣列   | `()`    | 英文作者。不填則沿用 `authors`。                                               |
+| `authors-en`                     | 字串／字典／陣列   | `()`    | 英文作者。不填則英文封面沿用 `authors` 的姓名，但不輸出其 `thanks`。           |
 | `even-header`                    | 字串／內容／`none` | `none`  | 雙數頁頁首於頁碼後輸出的字串，例如課程名稱。不填則只輸出頁碼。                 |
 | `list-cases`                     | 布林值             | `false` | 是否將裁判列入參考文獻。                                                       |
 | `bib-order`                      | `auto`／陣列       | `auto`  | 參考文獻分組的順序，見〈引註與參考文獻〉。`auto` 取 preset 的順序。            |
