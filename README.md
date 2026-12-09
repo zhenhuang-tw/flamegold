@@ -70,20 +70,18 @@ cmd /c rmdir "$env:APPDATA\typst\packages\local\yuhina\0.1.0"
 
 #show: paper.with(
   preset: "ntulj",                  // 選填：模仿的期刊；不填為泛用格式
-  bib: path("ref.bib"),             // 或 path("references.json")
-  csl: read("law-journals-citation-guide.csl"),
-  title: "誠實信用原則與衡平法之性質及功能",
-  authors: (name: "何孝元", thanks: "臺灣省立中興大學法律學系系主任。"),
+  bib: path("refs.bib"),            // 或 path("refs.json")
+  csl: read("national-taiwan-university-law-journal.csl"),
+  title: "移民業務廣告之事前審查",
+  subtitle: "憲法法庭115年憲判字第7號判決評釋",
+  authors: (name: "張三", thanks: "國立臺灣大學法律學系碩士班學生。"),
   abstract-zh: [本文探討……],
-  keywords-zh: "誠實信用原則、衡平法",
-  title-en: "The nature and function of the principle of good faith and equity",
-  abstract-en: [This article examines ...],
-  keywords-en: "Principle of good faith, Equity",
+  keywords-zh: "言論自由、憲法法庭115年憲判字第7號判決",
 )
 
 = 緒論
 
-王澤鑑教授指出，民法百年來之發展……@WangZeJian2025。至於教育法之相關文獻，則以……#footnote[
+王澤鑑教授指出，民法百年來之發展……#ncitef("WangZeJian2025", "8")。至於教育法上，李仁淼教授則以……#footnote[
   #ncite(prefix: "參","LiRenMiao2023", "7")。
 ]
 ```
@@ -175,28 +173,30 @@ authors: ((name: "何孝元", thanks: "國立臺北大學法律學系"), "蔡蔭
 
 ## 引註與參考文獻
 
-使用腳註 (note) 式 CSL 時，`@key` 會自動產生腳註。
+### 文內引註：以自訂函式輸出腳註
 
-為配合法學引註常須加註前後短語（例如 _The Bluebook_ 前面要有信號詞，後面常會括註該文主要立場者），本模板預設搭配的 CSL 格式不輸出結尾句號。故若使用 `@key`，將無法產生結尾句號。若需要結尾句號，建議使用 `#ncitef`（footnote + ncite 之意），其參數與 `#ncite` 相同，效果相當於 `#footnote[#ncite(...)。]`。
+使用腳註 (note) 式 CSL 時，`@key` 會自動產生腳註。然而，若使用 `@key`，將無法產生結尾句號，因為本套件假設您搭配的 CSL 格式不輸出結尾句號，以配合常需加註前後短語的法學引註（例如 _The Bluebook_ 前面要有信號詞，後面常會括註該文論旨）。若您仍需要單純引註，而無另加前後文的需求，建議使用我們提供的、附帶有結尾句號的函式 `#ncitef` （footnote + ncite 之意），其參數與下述 `#ncite` 相同，效果相當於 `#footnote[#ncite(...)。]`。
 
-`#ncitef` 的句號預設為全形「。」。引註英文文獻時，可用 `period` 參數改為半形句號：`#ncitef("key", "at 5", period: ".")`。若 `suffix` 已自帶標點，或不需要句號，請傳入 `period: none`。
+`#ncitef` 的句號預設為全形「。」。引註英文文獻時，可用 `period` 參數改為半形句號，如 `#ncitef("degener2016", "33", period: ".")`。若 `suffix` 已自帶標點，或不需要句號，則可傳入 `period: none`。
 
-**腳註內的引用請用 `#ncite`**。在 `#footnote[...]` 裡寫 `@key`，會在腳註裡再產生一個腳註。`#ncite` 改以行內格式輸出：
+**腳註內的引用請用 `#ncite`**。因為在 `#footnote[...]` 裡寫 `@key`，會在腳註裡再產生一個腳註，我們提供的 `#ncite` 函式，則可將之以行內格式輸出：
 
 ```typ
-#ncite("bibKey")
-#ncite("bibKey", "5")
-#ncite(prefix: "可參照", "bibKey", "5", suffix: "之不同語境。")
+#ncite("liaofute2014")
+#ncite("liaofute2014", "521") // 非首次引用該文時，輸出「廖福特，註X，頁521」
+#ncite(prefix: "行政機關也有援引經社文公約，可見", "liaofute2014", "528-529", suffix: "所舉案例。") // 輸出「行政機關也有援引經社文公約，可見廖福特，註X，頁528-529所舉案例。」
 ```
 
 一則腳註引用多筆文獻時，可自由拼接，並可在分號後換行：
 
 ```typ
-#footnote[參#ncite("甲", "5")；
-#ncite("乙")。]
+#footnote[參#ncite("liaofute2014", "521")；
+#ncite("degener2016", "33")。]
 ```
 
-Typst 會把原始碼的換行當成空白（[typst#792](https://github.com/typst/typst/issues/792)），本模板會在腳註中移除緊接在中文字或全形標點之後的換行空白，所以上例不會在「；」後多出空格。英文單字之間的換行空白則保留。此處理只及於腳註內文的最外層，`*粗體*`、`_強調_` 等元素內部的換行不受影響。
+Typst 會把原始碼的換行當成空白（[typst#792](https://github.com/typst/typst/issues/792)），本模板會在腳註中移除緊接在中文字或全形標點之後的換行空白，所以上例不會在「；」後多出空格。英文單字之間的換行空白則保留。此處理只及於腳註內文的最外層，`*粗體*`、`_斜體_` 等元素內部的換行不受影響。
+
+### 文末參考文獻輸出
 
 文末參考文獻依語言與類型分組。泛用格式與 `ntulj` 為外文文獻在前、中文文獻在後；`ntpu` 為中文、日文文獻在前，其他外文在後。順序也可以用 `bib-order` 自行指定。沒有文獻的分組不輸出；全文沒有任何引用時，整個參考文獻章節都不輸出。泛用格式的分組如下：
 
@@ -229,9 +229,9 @@ Typst 會把原始碼的換行當成空白（[typst#792](https://github.com/typs
 
 ```bib
 @book{ashibe1992,
+  language = {ja},
   author   = {芦部信喜},
   title    = {憲法学},
-  language = {japanese},
   ...
 }
 ```
