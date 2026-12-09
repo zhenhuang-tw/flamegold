@@ -4,7 +4,7 @@
 //
 // 引註格式由 CSL 處理；preset 只處理版面。
 
-#import "@preview/yuhina:0.3.0": font-hei, font-kai, font-song
+#import "@preview/yuhina:0.4.0": font-hei, font-kai, font-song
 
 // 泛用格式（preset: none）
 #let generic = (
