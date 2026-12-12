@@ -1,7 +1,7 @@
 // lib.typ
 // flamegold 的入口檔：只匯出下列公開名稱，其餘皆為內部實作，日後可能變動。
 //
-//   #import "@local/flamegold:0.1.0": *
+//   #import "@preview/flamegold:0.1.0": *
 //   #show: paper.with(bib: path("ref.bib"), csl: read("style.csl"), ...)
 
 // 主函式 & 引註函式

@@ -27,11 +27,17 @@ Requirements, installation, usage, parameters, and examples are documented only 
 
 首次編譯時，Typst 會自動下載 `@preview/yuhina`、`@preview/cuti` 與 `@preview/citegeist`。
 
-> Typst web app 無法使用本機套件（`@local`），因此在本套件上架 Typst Universe 前，請以本機的 Typst 編譯。
-
 ## 安裝
 
-本套件尚未上架 Typst Universe，須安裝為本機套件（local package）；yuhina 已上架，由 Typst 自動下載，不必另行安裝。Typst 會在 `%APPDATA%\typst\packages\local\<名稱>\<版本>` 尋找本機套件。clone 本 repo 後執行 `install.ps1`，會建立一個指向 clone 的目錄連結（junction）；之後 clone 內容變動，不必重新複製。建立 junction 不需要系統管理員權限。
+直接匯入即可，Typst 首次編譯時會自動下載本套件與相依套件：
+
+```typ
+#import "@preview/flamegold:0.1.0": *
+```
+
+### 本機開發
+
+只有修改本套件時才需要以下步驟。Typst 會在 `%APPDATA%\typst\packages\local\<名稱>\<版本>` 尋找本機套件。clone 本 repo 後執行 `install.ps1`，會建立一個指向 clone 的目錄連結（junction）；之後 clone 內容變動，不必重新複製。建立 junction 不需要系統管理員權限。
 
 ```powershell
 git clone https://github.com/zhenhuang-tw/flamegold.git
@@ -47,15 +53,23 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 `-ExecutionPolicy Bypass` 只對這一次執行有效。Windows 用戶端預設的執行原則不允許執行 `.ps1`；若您已調整過，可直接執行 `.\install.ps1`。使用 PowerShell 7 時，將 `powershell` 換成 `pwsh`。
 
-安裝後，文件即可 `#import "@local/flamegold:0.1.0": *`。未安裝時，編譯會出現 `package not found (searched for @local/flamegold:0.1.0)`。
+安裝後，以 `#import "@local/flamegold:0.1.0": *` 匯入 clone 中的版本。
 
-### 更新
+若要在發布前以 `@preview` 匯入（範本即是如此），加上 `-PackageRoot` 連結到本機的 `preview` 目錄。本機的 `preview` 套件優先於 Typst Universe 上的同版本，測試完畢請移除：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -PackageRoot "$env:APPDATA\typst\packages\preview"
+# 測試完畢後移除（只移除 junction，不影響 clone）
+cmd /c rmdir "$env:APPDATA\typst\packages\preview\flamegold\0.1.0"
+```
+
+#### 更新
 
 在 clone 內執行 `git pull`。yuhina 的版本由本套件指定，隨本套件更新。
 
 從使用子模組的舊版更新時，`git pull` 不會刪除原本的 `citrus` 資料夾（可能提示 `unable to rmdir`）。本套件已改用 `lib/citrus`，該資料夾可直接刪除。
 
-junction 指向 clone 本身，所有文件下次編譯就會用到新版。若 `typst.toml` 的 `version` 提高（例如 0.2.0），再執行一次 `install.ps1` 即會建立新版本的 junction，並把文件中的 `@local/flamegold:0.1.0` 改為新版本。
+junction 指向 clone 本身，所有文件下次編譯就會用到新版。若 `typst.toml` 的 `version` 提高（例如 0.2.0），再執行一次 `install.ps1` 即會建立新版本的 junction，並把文件匯入的版本號改為新版本。
 
 舊版的 `install.ps1` 會為 yuhina 建立 `@local/yuhina` 的 junction。本套件已不再使用它；若 bluemagpie 等其他套件也不需要，可以下列指令刪除（`rmdir` 只會移除 junction，不影響 yuhina 的 clone）：
 
@@ -66,7 +80,7 @@ cmd /c rmdir "$env:APPDATA\typst\packages\local\yuhina\0.1.0"
 ## 快速開始
 
 ```typ
-#import "@local/flamegold:0.1.0": *
+#import "@preview/flamegold:0.1.0": *
 
 #show: paper.with(
   preset: "NTULJ",                  // 選填：模仿的期刊；不填為泛用格式
@@ -105,16 +119,10 @@ typst compile paper.typ --input USE_LINUX=1
 
 ### 從範本建立新文件
 
-`template/` 為範本，含 `main.typ`、範例書目 `refs.bib` 與引註格式 `flamegold-minimal.csl`。上架 Typst Universe 後，可用下列指令建立新資料夾：
+`template/` 為範本，含 `main.typ`、範例書目 `refs.bib` 與引註格式 `flamegold-minimal.csl`。以下列指令建立新資料夾：
 
 ```powershell
 typst init @preview/flamegold:0.1.0 my-paper
-```
-
-上架前，先將本 repo 連結到本機的 `preview` 目錄，即可使用同一個指令：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -PackageRoot "$env:APPDATA\typst\packages\preview"
 ```
 
 `flamegold-minimal.csl` 是依《法學期刊引註格式凡例》（2026年5月18日修訂版）製作的最小可行版本，只實作凡例 2.7、2.8、2.14 與 3.3、3.6：
