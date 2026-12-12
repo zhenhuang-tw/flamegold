@@ -2,7 +2,7 @@
 
 > **Unofficial.** This is a personal project. It is not affiliated with or endorsed by any university, law school, or journal whose layout it imitates.
 
-A [Typst](https://typst.app/) template for Traditional Chinese law papers, modeled on the journals of Taiwan's law schools: bilingual cover, abstracts, outline, note-style CSL citations, and a bibliography grouped by language and type. A `preset` parameter picks the journal layout to imitate, such as `"ntulj"` (National Taiwan University Law Journal) or `"ntpu"` (Taipei University Law Review); without it, the template uses a generic layout. The name comes from the Taiwan flamegold rain tree.
+A [Typst](https://typst.app/) template for Traditional Chinese law papers, modeled on the journals of Taiwan's law schools: bilingual cover, abstracts, outline, note-style CSL citations, and a bibliography grouped by language and type. A `preset` parameter picks the journal layout to imitate, such as `"NTULJ"` (National Taiwan University Law Journal) or `"TULR"` (Taipei University Law Review); without it, the template uses a generic layout. The name comes from the Taiwan flamegold rain tree.
 
 Requirements, installation, usage, parameters, and examples are documented only in Chinese below:
 
@@ -10,7 +10,7 @@ Requirements, installation, usage, parameters, and examples are documented only 
 
 > **非官方**：本模板為個人製作，與所模仿的任何大學、法學院或期刊均無關，亦未經其認可。投稿前請以各期刊最新公布的撰稿格式為準。
 
-適用於 [Typst](https://typst.app/) 的繁體中文法學論文模板，版面仿臺灣頂尖大學法學院的期刊：中英封面、摘要、目次、腳註式 CSL 引註，以及依語言與類型分組的參考文獻。以 `preset` 參數選擇要模仿的期刊，目前支援《臺大法學論叢》（`"ntulj"`）與《臺北大學法學論叢》（`"ntpu"`）；不指定時為泛用格式。
+適用於 [Typst](https://typst.app/) 的繁體中文法學論文模板，版面仿臺灣頂尖大學法學院的期刊：中英封面、摘要、目次、腳註式 CSL 引註，以及依語言與類型分組的參考文獻。以 `preset` 參數選擇要模仿的期刊，目前支援《臺大法學論叢》（`"NTULJ"`）與《臺北大學法學論叢》（`"TULR"`）；不指定時為泛用格式。
 
 排版規則、行內樣式、註腳與標題編號沿用 [yuhina](https://github.com/zhenhuang-tw/yuhina) 套件，因此與筆記套件 [bluemagpie](https://github.com/zhenhuang-tw/bluemagpie) 外觀一致。引註使用 [citrus](https://typst.app/universe/package/citrus)，內嵌於 `lib/citrus`，取自 fork 的 `ntu-adapted` 分支，其中修正了腳註編號、引用頁範圍、姓名變數與 `shorttitle`；來源 commit 見 [`lib/citrus/VENDORED.md`](lib/citrus/VENDORED.md)。
 
@@ -69,7 +69,7 @@ cmd /c rmdir "$env:APPDATA\typst\packages\local\yuhina\0.1.0"
 #import "@local/flamegold:0.1.0": *
 
 #show: paper.with(
-  preset: "ntulj",                  // 選填：模仿的期刊；不填為泛用格式
+  preset: "NTULJ",                  // 選填：模仿的期刊；不填為泛用格式
   bib: path("refs.bib"),            // 或 path("refs.json")
   csl: read("national-taiwan-university-law-journal.csl"),
   title: "移民業務廣告之事前審查",
@@ -118,8 +118,8 @@ Typst 內建的 Hayagriva YAML 格式目前**不支援**：本模板以 citrus �
 | `preset`       | 模仿的期刊           |
 | -------------- | -------------------- |
 | `none`（預設） | 泛用格式             |
-| `"ntulj"`      | 《臺大法學論叢》     |
-| `"ntpu"`       | 《臺北大學法學論叢》 |
+| `"NTULJ"`      | 《臺大法學論叢》     |
+| `"TULR"`       | 《臺北大學法學論叢》 |
 
 preset 只提供預設值。參數表中預設為 `auto` 的參數（目前為 `bib-order`），明確傳入時一律優先。目前僅支援《臺大法學論叢》與《臺北大學法學論叢》，未來將優先考慮支援《政大法學評論》。
 
@@ -127,7 +127,7 @@ preset 只提供預設值。參數表中預設為 `auto` 的參數（目前為 `
 
 各 preset 的差異：
 
-| 項目         | 泛用格式                                            | `"ntulj"`                        | `"ntpu"`                                          |
+| 項目         | 泛用格式                                            | `"NTULJ"`                        | `"TULR"`                                          |
 | ------------ | --------------------------------------------------- | -------------------------------- | ------------------------------------------------- |
 | 中文摘要標題 | 「摘要」置中，字型同其他標題                        | 「<摘要>」楷體 13pt 置中         | 同泛用格式（因此為楷體 18pt）                     |
 | 中文關鍵字   | 「關鍵字：」黑體粗體，關鍵字為內文字型              | 全行楷體，「關鍵字：」不加粗     | 同泛用格式                                        |
@@ -136,7 +136,7 @@ preset 只提供預設值。參數表中預設為 `auto` 的參數（目前為 `
 | 註腳         | 明體，Typst 預設註腳字級；編號為黑體（無襯線）      | 同泛用格式，但編號為明體（襯線） | 明體 9pt，行高 12pt；編號為明體（襯線）           |
 | 參考文獻順序 | 外文在前、中文在後                                  | 同泛用格式                       | 中文、日文在前，其他外文在後                      |
 
-各 preset 的目次標題皆為「目次」，與「參考文獻」「Abstract」同樣置中（沿用 yuhina 對無編號第一層標題的處理）。摘要標題都不列入目次；中、英文關鍵字行都採凸排，換行後與第一個關鍵字對齊。`"ntpu"` 依該刊〈投稿論文參考格式〉；其中的「級」即 Word 的點（pt）。「行高 12pt」模仿 Word 的「最小行高 12pt」：一般行的基線距離固定為 12pt，含有較高行內內容的行才會撐開。
+各 preset 的目次標題皆為「目次」，與「參考文獻」「Abstract」同樣置中（沿用 yuhina 對無編號第一層標題的處理）。摘要標題都不列入目次；中、英文關鍵字行都採凸排，換行後與第一個關鍵字對齊。`"TULR"` 依該刊〈投稿論文參考格式〉；其中的「級」即 Word 的點（pt）。「行高 12pt」模仿 Word 的「最小行高 12pt」：一般行的基線距離固定為 12pt，含有較高行內內容的行才會撐開。
 
 ## 參數說明
 
@@ -147,7 +147,7 @@ preset 只提供預設值。參數表中預設為 `auto` 的參數（目前為 `
 | `bib`                            | path               | —       | **必填**。`path("ref.bib")`；依內容判斷為 CSL-JSON 或 BibTeX。                 |
 | `bib-format`                     | `auto`／字串       | `auto`  | `"csl-json"`、`"biblatex"` 或 `"hayagriva"`（目前不支援）；`auto` 依內容判斷。 |
 | `csl`                            | 字串               | —       | **必填**。`read("xxx.csl")` 讀出的 CSL 內容，應為 note 式。                    |
-| `preset`                         | `none`／字串       | `none`  | 模仿的期刊：`"ntulj"`、`"ntpu"`；`none` 為泛用格式。見〈預設格式〉。           |
+| `preset`                         | `none`／字串       | `none`  | 模仿的期刊：`"NTULJ"`、`"TULR"`；`none` 為泛用格式。見〈預設格式〉。           |
 | `title`                          | 字串               | `""`    | 中文主標題。                                                                   |
 | `title-thanks`、`subtitle`       | 內容／`none`       | `none`  | 標題的註解（以腳註呈現）、副標題。                                             |
 | `title-en`                       | 字串／`none`       | `none`  | 英文標題。不填則不產生英文封面頁。                                             |
@@ -198,7 +198,7 @@ Typst 會把原始碼的換行當成空白（[typst#792](https://github.com/typs
 
 ### 文末參考文獻輸出
 
-文末參考文獻依語言與類型分組。泛用格式與 `ntulj` 為外文文獻在前、中文文獻在後；`ntpu` 為中文、日文文獻在前，其他外文在後。順序也可以用 `bib-order` 自行指定。沒有文獻的分組不輸出；全文沒有任何引用時，整個參考文獻章節都不輸出。泛用格式的分組如下：
+文末參考文獻依語言與類型分組。泛用格式與 `NTULJ` 為外文文獻在前、中文文獻在後；`TULR` 為中文、日文文獻在前，其他外文在後。順序也可以用 `bib-order` 自行指定。沒有文獻的分組不輸出；全文沒有任何引用時，整個參考文獻章節都不輸出。泛用格式的分組如下：
 
 ```
 參考文獻
@@ -219,7 +219,7 @@ Typst 會把原始碼的換行當成空白（[typst#792](https://github.com/typs
 
 各筆文獻凸排 2 字元（第二行起縮排），前後不加段落間距，相鄰兩筆的間隔與同一筆內的行距相同。
 
-`bib-order` 為下列代碼組成的陣列，依序輸出；未列出的分組不輸出：`"en"`（英文）、`"ja"`（日文）、`"de"`（德文）、`"fr"`（法文）、`"other"`（其他外文）、`"zh"`（中文）。例如 `ntpu` 的順序為 `("zh", "ja", "en", "de", "fr", "other")`。
+`bib-order` 為下列代碼組成的陣列，依序輸出；未列出的分組不輸出：`"en"`（英文）、`"ja"`（日文）、`"de"`（德文）、`"fr"`（法文）、`"other"`（其他外文）、`"zh"`（中文）。例如 `TULR` 的順序為 `("zh", "ja", "en", "de", "fr", "other")`。
 
 裁判原則上不列入參考文獻：CSL-JSON 中 `type` 為 `legal_case`，或 BibTeX 中標示 `mark = {LEGAL_CASE}` 的文獻，只出現在註腳。若要列入，請傳入 `list-cases: true`，裁判會依語言列入各分組，中文裁判列於「其他」。
 

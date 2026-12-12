@@ -26,9 +26,10 @@
 )
 
 // 各期刊的 preset：以泛用格式為基礎，只覆寫不同之處。
+// 名稱即各刊 DOI 中的期刊代碼（大寫），例如 10.6774/TULR。
 #let presets = (
   // 《臺大法學論叢》NTULJ
-  ntulj: generic
+  NTULJ: generic
     + (
       abstract-title: text(font: font-kai, size: 13pt, weight: "regular", "<摘要>"),
       keywords: (label-font: font-kai, label-weight: "regular", body-font: font-kai),
@@ -37,7 +38,7 @@
   // 《臺北大學法學論叢》/ Taipei University Law Review
   // 文章標題與各層標題皆為標楷體不加粗；標題「壹、」為 18 級、「一、」為 14 級，
   // 其餘為內文字級；引註為新細明體 9 級、最小行高 12pt；中日文參考文獻在前。
-  ntpu: generic
+  TULR: generic
     + (
       title: (font: font-kai, weight: "regular"),
       heading: (font: font-kai, weight: "regular", sizes: (18pt, 14pt)),
