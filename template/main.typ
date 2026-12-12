@@ -12,16 +12,19 @@
   csl: read("flamegold-minimal.csl"),
   title: "論大清法院如何編制",
   subtitle: "藉外國法比較以改進中國法的探討",
-  title-en: "The Drafting of the Court Organization Act",
+  title-en: "The Organization of the Courts of the Great Qing Dynasty",
   authors: (name: "范進", thanks: "倚參堡大學法律學系碩士生，廣東鄉試第七名亞元。"),
-  authors-en: (name: "Chin Fan", thanks: "LL.M. student, Department of Law, Example University."),
+  authors-en: (
+    name: "Chin Fan",
+    thanks: "LL.M. student, Department of Law, Example University. Ranked 7th in the Guangdong Provincial Examination.",
+  ),
   even-header: "課程名稱",
   abstract-zh: [本報告旨在奏請制定《法院編制法》，主張司法獨立應以規範明定制度保障，並參酌中外法制，擬定十五章、一百四十條的條文。其中，考量大清國情，對法官員額、巡迴審判、司法官員休假及終審法院得設置分院等制度作出變通，以兼顧審判效能、地域廣袤的現實及傳統政制。如果皇帝同意，作者請皇帝轉飭憲政編查館審核後頒行。],
   keywords-zh: "法院編制法、法院組織法、憲政編查館",
   abstract-en: [
     This report argues that judicial independence should be safeguarded through explicit statutory provisions. Drawing on both Chinese and foreign legal systems, it proposes the _Court Organisation Act_, comprising fifteen chapters and 140 articles. Taking into account the particular circumstances of the Great Qing Empire, the proposed legislation introduces adaptations concerning judicial staffing levels, circuit courts, leave entitlements for judicial officers, and the possibility of establishing branches of the court of final instance. These adaptations seek to balance judicial efficiency with the practical realities of the Empire's vast territory and its traditional political and administrative structures.
   ],
-  keywords-en: "Court Organisation Act, Commission for Studying Constitutional Government, keyword three",
+  keywords-en: "Court Organization Act, court organization law, keyword three",
 )
 
 = 緒論 <issue>
