@@ -1,0 +1,37 @@
+[
+  {
+    "id": "zh-article",
+    "type": "article-journal",
+    "language": "zh",
+    "author": [{ "literal": "張三" }],
+    "title": "中文期刊論文",
+    "container-title": "範例法學評論",
+    "issued": { "date-parts": [[2022]] }
+  },
+  {
+    "id": "ja-book",
+    "type": "book",
+    "language": "ja",
+    "author": [{ "literal": "李四" }],
+    "title": "日本語の本",
+    "publisher": "範例出版社",
+    "issued": { "date-parts": [[2020]] }
+  },
+  {
+    "id": "en-book",
+    "type": "book",
+    "language": "en",
+    "author": [{ "family": "Wong", "given": "Woo" }],
+    "title": "English Book",
+    "publisher": "Example Press",
+    "issued": { "date-parts": [[2018]] }
+  },
+  {
+    "id": "zh-case",
+    "type": "legal_case",
+    "language": "zh",
+    "title": "測試裁判",
+    "authority": "最高法院",
+    "issued": { "date-parts": [[2023, 5, 1]] }
+  }
+]
