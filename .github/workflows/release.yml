@@ -1,0 +1,156 @@
+name: Release
+
+# 版本的發布分成兩段，互不依賴：
+#
+# 1. 手動執行（workflow_dispatch）：把 `git archive HEAD` 的內容推到 typst/packages 的 fork，
+#    建立分支 `<name>-<version>`。之後在 GitHub 網頁開 PR。
+#    ※ 審核若要求修改，補 commit 後再執行一次即可（會 force-push 
+#       同一個分支，PR 自動更新）。
+# 2. 推送 tag（v*）：PR 合併後才打 tag；建立 GitHub Release，內容取自 CHANGELOG.md。
+#
+# 以下的套件名稱與版本取自 typst.toml，所以本檔應可原封不動複製到其他套件的 repo
+# （前提是該 repo 業以 .gitattributes 的 export-ignore 排除不屬於套件的檔案）。
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+env:
+  REGISTRY_REPO: typst/packages
+  # fork 預設與 repo 同名（packages），並與本 repo 屬於同一個帳號
+  REGISTRY_FORK: ${{ github.repository_owner }}/packages
+  PATH_PREFIX: packages/preview
+
+permissions:
+  contents: read
+
+jobs:
+  publish-fork:
+    # 只在手動執行時推到 fork。tag 推送時（PR 通常已合併）不做，否則會產生空 commit。
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: source
+
+      - name: Read the package name and version
+        id: meta
+        working-directory: source
+        run: |
+          name=$(grep -oP '^name = "\K[^"]+' typst.toml)
+          version=$(grep -oP '^version = "\K[^"]+' typst.toml)
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "branch=$name-$version" >> "$GITHUB_OUTPUT"
+          echo "author-name=$(git log -1 --pretty=format:'%an')" >> "$GITHUB_OUTPUT"
+          echo "author-email=$(git log -1 --pretty=format:'%ae')" >> "$GITHUB_OUTPUT"
+
+      - name: Check out typst/packages (only this package's version directory)
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.REGISTRY_REPO }}
+          token: ${{ secrets.REGISTRY_TOKEN }}
+          path: registry
+          fetch-depth: 1
+          sparse-checkout: ${{ env.PATH_PREFIX }}/${{ steps.meta.outputs.name }}/${{ steps.meta.outputs.version }}
+
+      - name: Copy the package into the registry checkout
+        env:
+          NAME: ${{ steps.meta.outputs.name }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          dest="registry/$PATH_PREFIX/$NAME/$VERSION"
+          # typst/packages 不接受修改已發布的版本
+          if [ -e "$dest" ]; then
+            echo "::error::$PATH_PREFIX/$NAME/$VERSION already exists in $REGISTRY_REPO; bump the version instead"
+            exit 1
+          fi
+          mkdir -p "$dest"
+          git -C source archive HEAD | tar -x -C "$dest"
+          ls -R "$dest"
+
+      - name: Commit and push to the fork
+        env:
+          NAME: ${{ steps.meta.outputs.name }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          BRANCH: ${{ steps.meta.outputs.branch }}
+          AUTHOR_NAME: ${{ steps.meta.outputs.author-name }}
+          AUTHOR_EMAIL: ${{ steps.meta.outputs.author-email }}
+        working-directory: registry
+        run: |
+          git config user.name "$AUTHOR_NAME"
+          git config user.email "$AUTHOR_EMAIL"
+          git checkout -b "$BRANCH"
+          git add .
+          git commit -m "$NAME:$VERSION"
+          git remote add fork "https://github.com/$REGISTRY_FORK"
+          # 若被拒絕並提到 `workflow` scope，代表 fork 的 main 落後於 typst/packages：
+          # 先在 fork 頁面按 Sync fork，再重新執行本 workflow。
+          git push --force --set-upstream fork "$BRANCH"
+
+      - name: Show the link for opening the pull request
+        env:
+          BRANCH: ${{ steps.meta.outputs.branch }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          {
+            echo "已推送分支 \`$BRANCH\` 到 \`$REGISTRY_FORK\`。"
+            echo
+            echo "開 PR：<https://github.com/$REGISTRY_REPO/compare/main...$OWNER:$BRANCH?expand=1>"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  github-release:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that the tag matches typst.toml
+        id: meta
+        run: |
+          name=$(grep -oP '^name = "\K[^"]+' typst.toml)
+          version=$(grep -oP '^version = "\K[^"]+' typst.toml)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match typst.toml version $version"
+            exit 1
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Extract this version's section of CHANGELOG.md
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 { found = 1; next }
+            found && index($0, "## [") == 1 { exit }
+            found
+          ' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "::error::no section for $VERSION in CHANGELOG.md"
+            exit 1
+          fi
+          cat release-notes.md
+
+      - name: Create the archive
+        env:
+          NAME: ${{ steps.meta.outputs.name }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          mkdir dist
+          git archive --format=zip --prefix="$NAME-$VERSION/" -o "dist/$NAME-$VERSION.zip" HEAD
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.meta.outputs.name }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/$NAME-$VERSION.zip" \
+            --title "$NAME $VERSION" \
+            --notes-file release-notes.md \
+            --verify-tag
