@@ -284,9 +284,16 @@ citrus 以 citegeist 解析 BibTeX，而 citegeist 不認得 `@case`、`@jurisdi
 | `ncite`、`ncitef`                                              | 腳註內引用、單一引用的腳註  |
 | `keyword`                                                      | 重點強調（原字體加粗）      |
 | `inquote`                                                      | 行內引用（楷體）            |
+| `hfn`                                                          | 標題內的註腳（目次不輸出）  |
 | `font-song`、`font-hei`、`font-kai`、`font-yuan`、`font-fsong` | 字型組合，替補字型同 yuhina |
 
 `keyword`、`inquote` 的用法見 yuhina 的 [README](https://github.com/zhenhuang-tw/yuhina/blob/main/README.md)。
+
+標題裡的註腳請用 `hfn`，參數與 `footnote` 相同。標題文字會原樣複製到目次，直接寫 `#footnote` 會在目次再產生一個註腳，使其後的註號往後錯號；`hfn` 在目次中不輸出：
+
+```typ
+= 緒論#hfn[本章部分內容曾發表於……]
+```
 
 標題編號沿用 yuhina，共六層，第六層為「①」：
 
