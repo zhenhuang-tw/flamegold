@@ -340,4 +340,6 @@ citrus 以 citegeist 解析 BibTeX，而 citegeist 不認得 `@case`、`@jurisdi
 
 ## License
 
-[MIT](LICENSE)
+本套件採 [MIT](LICENSE) 授權。
+
+`lib/citrus` 是 [citrus](https://github.com/pku-typst/citeproc-typst) 的修改版本，原著作權人為 PKU-Typst，同樣採 MIT 授權，授權條款見 [`lib/citrus/LICENSE`](lib/citrus/LICENSE)。
