@@ -360,6 +360,10 @@ citrus 以 citegeist 解析 BibTeX，而 citegeist 不認得 `@case`、`@jurisdi
 
 頁首使用黑體、不加粗，10pt；英數字為 Arial（無襯線體）。單數頁只輸出主標題 `title`，不含副標題與標題註解；標題若有換行（`\` 或字串中的 `\n`），頁首只取換行前的第一行。頁尾置中頁碼與筆記相同，仍然保留。
 
+## 變更紀錄
+
+見 [CHANGELOG.md](CHANGELOG.md)。
+
 ## License
 
 除下列檔案外，本套件採 [MIT](LICENSE) 授權。
