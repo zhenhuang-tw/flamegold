@@ -79,7 +79,7 @@ cmd /c rmdir "$env:APPDATA\typst\packages\local\yuhina\0.1.0"
 
 ## 快速開始
 
-```typ
+```typ no-run
 #import "@preview/flamegold:0.1.0": *
 
 #show: paper.with(
@@ -211,7 +211,7 @@ authors: ((name: "何孝元", thanks: "國立臺北大學法律學系"), "蔡蔭
 
 **腳註內的引用請用 `#ncite`**。因為在 `#footnote[...]` 裡寫 `@key`，會在腳註裡再產生一個腳註，我們提供的 `#ncite` 函式，則可將之以行內格式輸出：
 
-```typ
+```typ no-run
 #ncite("liaofute2014")
 #ncite("liaofute2014", "521") // 非首次引用該文時，輸出「廖福特，註X，頁521」
 #ncite(prefix: "行政機關也有援引經社文公約，可見", "liaofute2014", "528-529", suffix: "所舉案例。") // 輸出「行政機關也有援引經社文公約，可見廖福特，註X，頁528-529所舉案例。」
@@ -219,7 +219,7 @@ authors: ((name: "何孝元", thanks: "國立臺北大學法律學系"), "蔡蔭
 
 一則腳註引用多筆文獻時，可自由拼接，並可在分號後換行：
 
-```typ
+```typ no-run
 #footnote[參#ncite("liaofute2014", "521")；
 #ncite("degener2016", "33")。]
 ```
@@ -321,7 +321,7 @@ citrus 以 citegeist 解析 BibTeX，而 citegeist 不認得 `@case`、`@jurisdi
 
 標題裡的註腳請用 `hfn`，參數與 `footnote` 相同。標題文字會原樣複製到目次，直接寫 `#footnote` 會在目次再產生一個註腳，使其後的註號往後錯號；`hfn` 在目次中不輸出：
 
-```typ
+```typ no-run
 = 緒論#hfn[本章部分內容曾發表於……]
 ```
 
