@@ -16,5 +16,4 @@ exclude = ["/CHANGELOG.md"]
 [template]
 path = "template"
 entrypoint = "main.typ"
-# 上架 Typst Universe 另須提供 thumbnail（範本初始內容的其中一頁，長邊至少 1080 px），
-# 請以 Windows 字型編譯產生後加上 thumbnail = "thumbnail.png"。
+thumbnail = "thumbnail.png"
