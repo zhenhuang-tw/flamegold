@@ -71,7 +71,7 @@ cmd /c rmdir "$env:APPDATA\typst\packages\local\yuhina\0.1.0"
 #show: paper.with(
   preset: "NTULJ",                  // 選填：模仿的期刊；不填為泛用格式
   bib: path("refs.bib"),            // 或 path("refs.json")
-  csl: read("national-taiwan-university-law-journal.csl"),
+  csl: read("flamegold-minimal.csl"), // 範本附的最小引註格式，見〈從範本建立新文件〉
   title: "移民業務廣告之事前審查",
   subtitle: "憲法法庭115年憲判字第7號判決評釋",
   authors: (name: "張三", thanks: "國立臺灣大學法律學系碩士班學生。"),
@@ -102,6 +102,28 @@ typst compile paper.typ --input USE_LINUX=1
 ```
 
 不加 `--input` 也能編譯，只是缺字型時會有警告。
+
+### 從範本建立新文件
+
+`template/` 為範本，含 `main.typ`、範例書目 `refs.bib` 與引註格式 `flamegold-minimal.csl`。上架 Typst Universe 後，可用下列指令建立新資料夾：
+
+```powershell
+typst init @preview/flamegold:0.1.0 my-paper
+```
+
+上架前，先將本 repo 連結到本機的 `preview` 目錄，即可使用同一個指令：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -PackageRoot "$env:APPDATA\typst\packages\preview"
+```
+
+`flamegold-minimal.csl` 是依《法學期刊引註格式凡例》（2026年5月18日修訂版）製作的最小可行版本，只實作凡例 2.7、2.8、2.14 與 3.3、3.6：
+
+- 中文文獻：期刊論文（2.7.1）、專書論文（2.7.2）、書籍（2.8）與前註（2.14）；其他類型一律依 2.8 書籍格式。
+- 英文文獻（`language` 填 `en`）：書籍（3.3）與前註（3.6）；其他類型一律依 3.3 書籍格式。
+- 中、英文以外的文獻不支援，會套用中文格式。
+
+需要其他格式時，可改傳入您自己的 CSL。
 
 `bib` 請用 `path()` 包住書目檔的路徑。`path()` 在您的文件中解析路徑，所以相對路徑以您的文件所在資料夾為準，例如 `path("refs/ref.bib")`；若直接傳字串，路徑會改以套件所在資料夾為準而找不到檔案，因此模板只接受 `path`。
 
@@ -340,6 +362,8 @@ citrus 以 citegeist 解析 BibTeX，而 citegeist 不認得 `@case`、`@jurisdi
 
 ## License
 
-本套件採 [MIT](LICENSE) 授權。
+除下列檔案外，本套件採 [MIT](LICENSE) 授權。
 
 `lib/citrus` 是 [citrus](https://github.com/pku-typst/citeproc-typst) 的修改版本，原著作權人為 PKU-Typst，同樣採 MIT 授權，授權條款見 [`lib/citrus/LICENSE`](lib/citrus/LICENSE)。
+
+`template/` 內的檔案會由 `typst init` 複製到新專案，改採 [MIT-0](LICENSE-MIT-0) 授權，因此以範本寫成的文件可自由使用與散布，無須標示出處；引註格式 `flamegold-minimal.csl` 亦同。

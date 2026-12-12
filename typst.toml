@@ -9,4 +9,10 @@ categories = ["paper"]
 disciplines = ["law"]
 keywords = ["law", "law-review", "legal-citation", "csl", "chinese", "traditional-chinese", "zh-TW", "taiwan", "NTULJ", "TULR"]
 repository = "https://github.com/zhenhuang-tw/flamegold"
-license = "MIT"
+license = "MIT AND MIT-0"
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+# 上架 Typst Universe 另須提供 thumbnail（範本初始內容的其中一頁，長邊至少 1080 px），
+# 請以 Windows 字型編譯產生後加上 thumbnail = "thumbnail.png"。
