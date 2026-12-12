@@ -7,5 +7,6 @@ authors = ["Zhen Huang <https://github.com/zhenhuang-tw>"]
 description = "Law papers modeled on Taiwan law journals (unofficial)"
 categories = ["paper"]
 disciplines = ["law"]
+keywords = ["law", "law-review", "legal-citation", "csl", "chinese", "traditional-chinese", "zh-TW", "taiwan", "NTULJ", "TULR"]
 repository = "https://github.com/zhenhuang-tw/flamegold"
 license = "MIT"
