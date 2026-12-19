@@ -302,7 +302,7 @@ citrus 以 citegeist 解析 BibTeX，而 citegeist 不認得 `@case`、`@jurisdi
 
 `mark` 的值不分大小寫。網頁請用 `@online`，citegeist 不認得 `@webpage`。
 
-出處：citrus 中文文件〈需要 `mark` 字段的文献类型〉，見 [`examples/example-zh.typ`](https://github.com/pku-typst/citeproc-typst/blob/main/examples/example-zh.typ)；`REGULATION` 見 citrus [README](https://github.com/pku-typst/citeproc-typst#unsupported-types-require-mark-field)。
+出處：citrus 中文文件〈需要 `mark` 字段的文献类型〉，見 [`examples/example-zh.typ`](https://github.com/pku-typst/citeproc-typst/blob/81e1d91a94417c2e1f80dc19537be275f779563d/examples/example-zh.typ)；`REGULATION` 見 citrus [README](https://github.com/pku-typst/citeproc-typst/blob/81e1d91a94417c2e1f80dc19537be275f779563d/README.md#unsupported-types-require-mark-field)。
 
 ## 行內樣式與編號
 
@@ -317,7 +317,7 @@ citrus 以 citegeist 解析 BibTeX，而 citegeist 不認得 `@case`、`@jurisdi
 | `hfn`                                                          | 標題內的註腳（目次不輸出）  |
 | `font-song`、`font-hei`、`font-kai`、`font-yuan`、`font-fsong` | 字型組合，替補字型同 yuhina |
 
-`keyword`、`inquote` 的用法見 yuhina 的 [README](https://github.com/zhenhuang-tw/yuhina/blob/main/README.md)。
+`keyword`、`inquote` 的用法見 yuhina 的 [README](https://github.com/zhenhuang-tw/yuhina/blob/v0.4.0/README.md)。
 
 標題裡的註腳請用 `hfn`，參數與 `footnote` 相同。標題文字會原樣複製到目次，直接寫 `#footnote` 會在目次再產生一個註腳，使其後的註號往後錯號；`hfn` 在目次中不輸出：
 
