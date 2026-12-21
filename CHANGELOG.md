@@ -2,7 +2,7 @@
 
 All notable changes to flamegold are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and flamegold follows [Semantic Versioning](https://semver.org/). The public API consists of the names exported by `lib.typ` and their parameters, as listed in the README. Before 1.0.0, breaking changes bump the minor version.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-21
 
 First release.
 
